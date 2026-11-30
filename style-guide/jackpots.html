@@ -395,7 +395,6 @@ footer.doc{margin-top:80px;font-size:12px;color:var(--dim)}
   <a href="#jp-page">Jackpots page (mobile)</a>
   <a href="#jp-desktop-page">Jackpots page (desktop)</a>
   <a href="#jp-leaderboard">Full leaderboard</a>
-  <a href="#jp-games">Jackpot Games (desktop)</a>
   <a href="#jp-ingame">In-game jackpot &amp; bar</a>
   <a href="#jp-modal">Winner pop-up</a>
   <a href="#jp-flow">Jackpot moments in game</a>
@@ -410,9 +409,9 @@ footer.doc{margin-top:80px;font-size:12px;color:var(--dim)}
   <div>
     <span class="eyebrow">Separate page · Jackpots</span>
     <h1>Full Moon Play<br><span class="g">Jackpots</span></h1>
-    <p>This page documents the jackpot section of the site: the three progressive jackpots, the Jackpots page, the Jackpot Games leaderboard, the jackpot bar shown under a game, and the winner pop-up. It uses the same colours, type and buttons as the <a href="index.html">main style guide</a>.</p>
+    <p>This page documents the jackpot section of the site: the three progressive jackpots, the Jackpots page, the jackpot leaderboard, the jackpot bar shown under a game, and the winner pop-up. It uses the same colours, type and buttons as the <a href="index.html">main style guide</a>.</p>
     <div class="meta"><span>3 progressive tiers</span><span>Live amounts</span><span>Desktop &amp; mobile</span><span>Amounts in SC</span></div>
-    <div class="note"><strong>Where jackpots appear.</strong> (1) The <b>Jackpots page</b> with the big Mega amount, tiers and recent winners. (2) <b>Jackpot Games</b>, the leaderboard page. (3) A <b>jackpot bar</b> under every game that takes part. (4) The <b>winner pop-up</b> when a jackpot drops.</div>
+    <div class="note"><strong>Where jackpots appear.</strong> (1) The <b>Jackpots page</b> with the big Mega amount, tiers and recent winners. (2) The <b>full leaderboard</b> page. (3) A <b>jackpot bar</b> under every game that takes part. (4) The <b>winner pop-up</b> when a jackpot drops.</div>
   </div>
   <figure class="ref"><img src="img/jp-modal.webp" alt="Jackpot Winner pop-up: howling wolf in front of a full moon, gold crown, Jackpot Winner title, Congratulations, player name pill, You just won the Mega Jackpot, SC 124,560.32 and a green Great button" loading="lazy"><figcaption><b>Winner pop-up</b>The signature jackpot moment.</figcaption></figure>
 </header>
@@ -471,7 +470,7 @@ footer.doc{margin-top:80px;font-size:12px;color:var(--dim)}
   <figure class="ref" style="margin:0;"><img src="img/jp-page-desktop.webp" alt="Desktop Jackpots page: hero Step into our world of Full Moon Jackpots with wolf and moon, Mini, Grand and Major tier cards, View Jackpots and How It Works buttons, Mega, Super and Mini Drop bar, Jackpot Winners carousel, Featured Games, Jackpot Leaderboard with top 5 and Your Rank, and Jackpot Terms and Conditions with Read full Jackpot Terms" loading="lazy"><figcaption><b>Design · desktop</b>Desktop Jackpots page: hero Step into our world of Full Moon Jackpots with wolf and moon, Mini, Grand and Major tier cards, View Jackpots and How It Works buttons, Mega, Super and Mini Drop bar, Jackpot Winners carousel, Featured Games, Jackpot Leaderboard with top 5 and Your Rank, and Jackpot Terms and Conditions with Read full Jackpot Terms</figcaption></figure>
   <div class="dt-grid">
     <div class="dt-box"><h4>Page order</h4><ol><li>Hero: title, subtitle, View Jackpots (cyan) + How It Works (ghost), wolf + moon, 3 tier cards</li><li>Drop bar: Mega Drop (wide) · Super Drop · Mini Drop</li><li>Jackpot Winners carousel + arrows</li><li>Featured Games (jackpot games) + See All</li><li><b>Jackpot Leaderboard</b>: top 5 + Your Rank + View Full Leaderboard</li><li><b>Jackpot Terms &amp; Conditions</b></li><li>FAQs + SEO content, footer</li></ol></div>
-    <div class="dt-box"><h4>Which leaderboard is nicer?</h4><p style="margin:0;font-size:14px;color:#C7D2E0">The <b>table from Jackpot Games</b> works better than the row of 5 cards: it shows points <i>and</i> prize, has room for Your Rank, and scales to a full page. Use the compact table (top 5) here and the full table on the leaderboard page. The card row ("Top Jackpot Wins") becomes a tab on the full leaderboard.</p></div>
+    <div class="dt-box"><h4>Which leaderboard is nicer?</h4><p style="margin:0;font-size:14px;color:#C7D2E0">A <b>table</b> works better than the row of 5 cards: it shows points <i>and</i> prize, has room for Your Rank, and scales to a full page. Use the compact table (top 5) here and the full table on the leaderboard page. The card row ("Top Jackpot Wins") becomes a tab on the full leaderboard.</p></div>
     <div class="dt-box"><h4>Buttons</h4><div class="dt-count">5 + arrows</div><ul><li>View Jackpots → (cyan) · How It Works ⓘ (ghost)</li><li>See All (Featured Games)</li><li><b>View Full Leaderboard →</b> (View All pill)</li><li><b>Read full Jackpot Terms →</b> (cyan outline)</li><li>Winners carousel ❮ ❯</li></ul></div>
   </div>
   <h3>Leaderboard (compact)</h3>
@@ -495,30 +494,6 @@ footer.doc{margin-top:80px;font-size:12px;color:var(--dim)}
   </div>
   <div class="tbl"><table><tr><th>Part</th><th>Spec</th></tr><tr><td class=k>Won on</td><td>Last column, ≈ 300px: game thumbnail 44px (9px radius), game name (Body S) and a cyan <b>Play Now</b> pill (32px) that opens that game. Shows the game where the player scored most points this round. Empty on your own row if you have not played a jackpot game yet.</td></tr><tr><td class=k>Prize split</td><td>Shown so players know what each place wins: 1st 50% · 2nd 25% · 3rd 12.5% · 4th 6.25% · 5th 3.125% · 6th–10th 0.625% each (example, set in the CMS per round).</td></tr><tr><td class=k>Your row</td><td>Cyan border + light cyan fill, user icon, "You". Prize shows "—" outside the prize places.</td></tr><tr><td class=k>Search</td><td>"Find a player" filters by username and scrolls to the row.</td></tr></table></div>
 </section>
-
-<section id="jp-games">
-  <span class="eyebrow">Screen 2</span>
-  <h2>Jackpot Games (desktop)</h2>
-  <p>The leaderboard page for jackpot games: players earn points by playing, and the top players share the pool at the end of each round.</p>
-  <figure class="ref" style="margin:0;"><img src="img/jp-desktop.webp" alt="Desktop Jackpot Games page: open main menu with Jackpots highlighted, Jackpot Games banner, Next Jackpot Draw countdown, Current Jackpot Pool, Jackpot Tiers, Jackpot Leaderboard with top 5 and Your Rank panel, Recent Wins cards, Back to Jackpot Games button" loading="lazy"><figcaption><b>Design · desktop</b>Desktop Jackpot Games page: open main menu with Jackpots highlighted, Jackpot Games banner, Next Jackpot Draw countdown, Current Jackpot Pool, Jackpot Tiers, Jackpot Leaderboard with top 5 and Your Rank panel, Recent Wins cards, Back to Jackpot Games button</figcaption></figure>
-  <div class="dt-grid">
-    <div class="dt-box"><h4>Page order</h4><ol><li>Banner: "JACKPOT GAMES" logo, subtitle, coins, moon and treasure chest</li><li>Left column: Next Jackpot Draw, Current Jackpot Pool, Jackpot Tiers</li><li>Right: Jackpot Leaderboard + Your Rank</li><li>Recent Wins (4 cards) + View All Wins</li><li>Back to Jackpot Games</li></ol></div>
-    <div class="dt-box"><h4>Alignment</h4><table class="dt-al"><tr><td>Banner logo + subtitle</td><td><span class="al al-c">Centred</span></td></tr><tr><td>Countdown, pool</td><td><span class="al al-c">Centred</span></td></tr><tr><td>Leaderboard names</td><td><span class="al al-l">Left</span></td></tr><tr><td>Points, prizes</td><td><span class="al al-r">Right</span></td></tr><tr><td>Your Rank panel</td><td><span class="al al-c">Centred</span></td></tr></table></div>
-    <div class="dt-box"><h4>Buttons</h4><div class="dt-count">3</div><ul><li>View All Wins → (View All pill)</li><li>Back to Jackpot Games (cyan outline, back arrow)</li><li>Round info (ⓘ pill) opens the round rules</li></ul></div>
-  </div>
-  <figure class="ref" style="margin:0;"><img src="img/jp-d-banner.webp" alt="Jackpot Games banner: gold crown and laurels, Jackpot Games logo, subtitle Play, climb the leaderboard and win massive jackpots, gold coins, full moon, gems and treasure chest" loading="lazy"><figcaption><b>Banner</b>Jackpot Games banner: gold crown and laurels, Jackpot Games logo, subtitle Play, climb the leaderboard and win massive jackpots, gold coins, full moon, gems and treasure chest</figcaption></figure>
-  <div class="dt-pair jp-left">
-    <figure class="ref" style="margin:0;"><img src="img/jp-d-left.webp" alt="Left column: Next Jackpot Draw countdown 12:34:21, Current Jackpot Pool with laurels, Jackpot Tiers list with Mega Drop, Super Drop and Mini Drop" loading="lazy"><figcaption><b>Left column</b>Left column: Next Jackpot Draw countdown 12:34:21, Current Jackpot Pool with laurels, Jackpot Tiers list with Mega Drop, Super Drop and Mini Drop</figcaption></figure>
-    <div style="min-width:0">
-      <figure class="ref" style="margin:0;"><img src="img/jp-d-board.webp" alt="Jackpot Leaderboard: rank, avatar, player, points and estimated prize for the top 5, with the leader row in gold; Your Rank panel with rank 17, 48,320 points and a progress bar" loading="lazy"><figcaption><b>Leaderboard</b>Jackpot Leaderboard: rank, avatar, player, points and estimated prize for the top 5, with the leader row in gold; Your Rank panel with rank 17, 48,320 points and a progress bar</figcaption></figure>
-      <div style="height:12px"></div>
-      <figure class="ref" style="margin:0;"><img src="img/jp-d-wins.webp" alt="Recent Wins: four cards for Mega, Super and Mini drops with amount, avatar, player name and time ago" loading="lazy"><figcaption><b>Recent Wins</b>Recent Wins: four cards for Mega, Super and Mini drops with amount, avatar, player name and time ago</figcaption></figure>
-    </div>
-  </div>
-  <div class="stage" style="flex-direction:column;gap:10px"><div class="jp-cd"><div><b>12</b><small>HOURS</small></div><i>:</i><div><b>34</b><small>MINUTES</small></div><i>:</i><div><b>21</b><small>SECONDS</small></div></div><p style="margin:0;font-size:12px;color:var(--dim)">Countdown: Inter 700 28px, tabular figures, 64 × 58 boxes with a violet border. Live HTML.</p></div>
-  <div class="tbl"><table><tr><th>Part</th><th>Spec</th></tr><tr><td class=k>Leaderboard</td><td>Columns: # · Player (avatar 40px + username) · Points (with ⓘ tooltip explaining how points are earned) · Prize (Est.). Rank 1 row: gold gradient fill + gold border; ranks 1–3 use medal badges. Shows the top 10 with "Show more".</td></tr><tr><td class=k>Your Rank</td><td>Only for logged-in players. Trophy, rank number in gold, points, progress bar to the next goal ("Reach 100,000 points to enter the Top 10!").</td></tr><tr><td class=k>Current round</td><td>Pill top right: ⓘ + "Current Round: Nov 1 – Nov 7". Opens the round rules.</td></tr><tr><td class=k>Recent Wins</td><td>4 cards in the tier colour: tier icon, tier name, amount, avatar, name, time ago. Newest first, updates live.</td></tr></table></div>
-</section>
-
 <section id="jp-ingame">
   <span class="eyebrow">Screen 3</span>
   <h2>In-game jackpot bar</h2>
@@ -583,11 +558,9 @@ footer.doc{margin-top:80px;font-size:12px;color:var(--dim)}
 <section id="jp-notes">
   <span class="eyebrow">Build</span>
   <h2>Design notes</h2>
-  <div class="note warn"><strong>Tier names differ between screens.</strong> The Jackpots page and pop-up use <b>Mini · Super · Mega</b>, the game page uses <b>Mini · Major · Grand</b>, and Jackpot Games uses <b>Mini Drop · Super Drop · Mega Drop</b>. Pick one set and use it everywhere. Recommended: <b>Mini · Super · Mega</b>.</div>
-  <div class="note warn"><strong>Currency.</strong> Jackpot Games shows amounts in <b>$</b>; every other screen uses <b>SC</b>. Use SC everywhere.</div>
+  <div class="note warn"><strong>Tier names differ between screens.</strong> The Jackpots page and pop-up use <b>Mini · Super · Mega</b>, the game page uses <b>Mini · Major · Grand</b>, and the drop bar uses <b>Mini Drop · Super Drop · Mega Drop</b>. Pick one set and use it everywhere. Recommended: <b>Mini · Super · Mega</b>.</div>
   <div class="note warn"><strong>Desktop Jackpots page.</strong> It uses <b>Mini · Grand · Major</b> in the hero and <b>Mega · Super · Mini Drop</b> in the bar below, on the same page. Use one set. The breadcrumb also shows the game view buttons (inline, small screen, full screen); they belong on game pages only.</div>
   <div class="note warn"><strong>Privacy.</strong> The designs show full names ("Marvin McKinney"). Show first name + last initial or the player's username.</div>
-  <div class="note warn"><strong>Tier icons.</strong> Jackpot Games uses a pink gem for Mega, a chip for Super and dice for Mini. Use the tier icons from <a href="#jp-tiers">Jackpot tiers</a> (gold crown, blue diamond, pink crown) on every screen.</div>
   <div class="note"><strong>Every page ends with FAQs + SEO content</strong> before the footer, as set out in the main guide.</div>
 </section>
 
