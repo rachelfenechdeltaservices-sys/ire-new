@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Full Moon Play Jackpots</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Jackpots section of Full Moon Play: tiers, jackpot page, jackpot games leaderboard, in-game jackpot bar, winner pop-up and button rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout concept: sticky section rail on the left, long reading column on the right.
+   Each homepage section = screenshot crop + spec table + live CSS sample. Single dark theme, matching the product. */
+:root{
+  color-scheme:dark;
+  /* ---- site tokens (documented in the guide) ---- */
+  --bg:#000816; --surface:#061326; --raised:#0A1D32; --footer:#060F26; --line:#233650; --line-soft:#1A2840;
+  --cyan:#04F5E5; --mint:#18F5CC; --magenta:#F032F4; --purple:#A84DFF; --violet:#322571;
+  --hotpink:#F80180; --pink-input:#EC097D; --gold:#FFCE21; --check:#1CF11D;
+  --text:#FFFFFF; --muted:#A8B4C7; --dim:#7C8BA3;
+  --cta:linear-gradient(100deg,#00D9C9 0%,#18FFE0 100%);
+  --viewall:linear-gradient(100deg,#5B087C 0%,#A83CD2 60%,#E6A5FF 100%);
+  --neon-edge:linear-gradient(90deg,#04F5E5 0%,#7B8CFF 50%,#F032F4 100%);
+  /* ---- guide chrome ---- */
+  --doc-panel:#08132A; --doc-code:#030B1C; --doc-accent:#04F5E5;
+  --f-display:'Poppins','Arial Black',Arial,sans-serif;
+  --f-head:'Inter',system-ui,Arial,sans-serif;
+  --f-body:'Poppins',system-ui,Arial,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--f-body)}
+a{color:var(--cyan)}
+code{font:500 12.5px var(--f-mono);color:#9DF3EC;background:#0B1B33;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:700;margin-top:26px}
+p{color:#C4CFDD;max-width:72ch;margin:10px 0}
+strong{color:#fff}
+
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 14px 40px;border-right:1px solid var(--line-soft);background:#030C1E}
+.rail .brand{font:900 15px var(--f-display);letter-spacing:.06em;padding:0 10px 4px}
+.rail .brand span{display:block;font:600 10.5px var(--f-body);letter-spacing:.18em;color:var(--dim);margin-top:4px}
+.rail h4{font:700 10.5px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--magenta);margin:22px 10px 6px}
+.rail a{display:block;color:#AEBBD0;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px}
+.rail a:hover,.rail a:focus-visible{background:#0F2140;color:#fff;outline:none}
+.rail a.on{color:#fff;background:#0F2140;box-shadow:inset 2px 0 0 var(--cyan)}
+
+main{min-width:0;padding-block:40px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(0px,3vw,40px)}
+section{padding-top:56px;margin-top:56px;border-top:1px solid var(--line-soft);scroll-margin-top:12px}
+.eyebrow{display:block;font:700 11px var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.part{margin-top:80px;padding:22px 24px;border-radius:16px;background:linear-gradient(100deg,#0A1530,#1A0B33);border:1px solid #2A2156}
+.part .eyebrow{color:var(--magenta)}
+.part h2{font-size:clamp(26px,3.4vw,38px)}
+
+/* hero of the guide */
+.cover{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
+.cover h1{font-size:clamp(38px,5.4vw,68px);font-weight:900;line-height:.98;letter-spacing:-.02em;margin:6px 0 16px}
+.cover h1 .g{background:linear-gradient(90deg,#2EF2D0,#6F9BFF 45%,#F032F4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{font:600 11.5px var(--f-body);border:1px solid #23506A;color:#9FEDE7;padding:4px 11px;border-radius:999px}
+.cover figure{margin:0}
+.cover figure.ref img{width:100%;max-width:400px;height:auto;max-height:none;aspect-ratio:707/2640;margin:0 auto}
+
+/* panels, figures, tables */
+.panel{background:var(--doc-panel);border:1px solid var(--line-soft);border-radius:14px;padding:20px;margin:18px 0}
+figure.ref{margin:18px 0;padding:12px;background:#020A1A;border:1px solid #1C3350;border-radius:14px}
+figure.ref img{display:block;width:100%;height:auto;border-radius:8px}
+figure.ref figcaption{font-size:12.5px;color:#93A4BC;margin-top:9px}
+figure.ref figcaption b{color:var(--cyan);font:700 10.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{background:#0D1C36;color:#E8F2FF;font-weight:600;font-size:12px;letter-spacing:.02em}
+td{color:#C7D2E0}
+tr:last-child td{border-bottom:0}
+td.k{color:#fff;font-weight:600;white-space:nowrap}
+.note{border-left:3px solid var(--cyan);background:#071D2E;border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:#BFD6E6;margin:16px 0}
+.note.warn{border-color:var(--gold);background:#1D1807;color:#E9DDB3}
+.note.pink{border-color:var(--magenta);background:#1E0A26;color:#E6C9EE}
+.tag{display:inline-block;font:700 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:5px;vertical-align:1px}
+.tag.s{background:#0C3B36;color:#7DF6E6}
+.tag.m{background:#2A1C47;color:#CDB6FF}
+.tag.new{background:#3B0E3F;color:#F7A6FA}
+.tag.fix{background:#3A2A06;color:#FFD76A}
+.tag.del{background:#3A0B14;color:#FF9AA9}
+
+/* code */
+.code{position:relative;margin:16px 0}
+.code pre{margin:0;background:var(--doc-code);border:1px solid var(--line-soft);border-radius:12px;padding:44px 16px 16px;overflow:auto;font:12px/1.65 var(--f-mono);color:#D4E3F3;max-height:460px}
+.copy{position:absolute;top:9px;right:9px;font:600 11.5px var(--f-body);background:#11304A;border:1px solid #29597A;color:#B7FBF4;border-radius:7px;padding:5px 11px;cursor:pointer}
+.copy:hover{background:#174063}
+.copy:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* swatches */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:16px 0}
+.sw{display:flex;align-items:center;gap:11px;padding:9px;border:1px solid var(--line-soft);border-radius:11px;background:#07122A;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.sw:hover{border-color:#2F5276}
+.sw i{flex:0 0 52px;height:52px;border-radius:8px;border:1px solid #FFFFFF26}
+.sw span{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.sw b{font-size:12.5px}
+.sw code{background:none;padding:0;font-size:12px}
+.sw small{font-size:11px;color:var(--dim)}
+
+/* change log */
+.changes{display:grid;gap:8px;margin:16px 0}
+.chg{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line-soft);border-radius:11px;background:#07122A;font-size:13.5px;color:#C7D2E0}
+.chg .tag{justify-self:start;margin-top:2px}
+
+/* anatomy list */
+.anatomy{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;counter-reset:a;margin:16px 0;padding:0;list-style:none}
+.anatomy li{counter-increment:a;display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line-soft);border-radius:10px;background:#07122A;font-size:13px}
+.anatomy li::before{content:counter(a,decimal-leading-zero);font:600 11px var(--f-mono);color:var(--magenta)}
+.anatomy a{color:#E3ECF7;text-decoration:none}
+.anatomy a:hover{color:var(--cyan)}
+
+.font-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.font-link{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line-soft);border-radius:12px;background:#07122A;color:var(--text);text-decoration:none;min-width:0}
+.font-link:hover{border-color:var(--cyan);box-shadow:0 0 12px rgba(4,245,229,.25)}
+.fl-sample{font-size:44px;line-height:1;font-weight:600;color:var(--cyan)}
+.fl-text{display:flex;flex-direction:column;min-width:0}
+.fl-text b{font-size:18px}
+.fl-text small{color:var(--muted);font-size:12.5px}
+.fl-text em{font-style:normal;color:var(--cyan);font-size:12px;overflow-wrap:anywhere}
+@media(max-width:720px){.font-links{grid-template-columns:1fr}}
+.b-rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.b-rules>div{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:center;padding:12px;border:1px solid var(--line-soft);border-radius:11px;background:#07122A}
+.b-rules i{grid-row:span 2;width:28px;height:28px;border-radius:8px}
+.b-rules b{font-size:13px}.b-rules span{font-size:11.5px;color:var(--dim);line-height:1.4}
+.b-group{margin-top:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta)}
+.b-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start;padding:18px;margin:12px 0;border:1px solid var(--line-soft);border-radius:14px;background:var(--doc-panel)}
+.b-left{min-width:0}
+.b-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.b-head b{font:600 17px var(--f-display)}
+.b-head span{font-size:12px;color:var(--cyan)}
+.b-stage{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-height:96px;margin:12px 0;padding:20px;border-radius:10px;background:var(--bg);border:1px solid #13213A}
+.b-why{font-size:13.5px;margin:0}
+.b-code{margin:0;min-width:0}
+.b-code pre{max-height:none;font-size:11.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b-pinkbar{display:inline-flex;gap:4px;padding:6px 10px;border-radius:10px;background:#F80180}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.b-row{grid-template-columns:1fr}.b-rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.b-rules{grid-template-columns:1fr}}
+.dt{margin:28px 0;padding:22px;border:1px solid var(--line-soft);border-radius:16px;background:#050E22;scroll-margin-top:12px}
+.dt-head h3{margin:0;font-size:22px}
+.dt-head .eyebrow{margin-bottom:4px}
+.dt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.dt-box{min-width:0;padding:14px 16px;border:1px solid var(--line-soft);border-radius:12px;background:var(--doc-panel)}
+.dt h4{margin:0 0 8px;font:600 12px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.dt-box ol,.dt-box ul{margin:0;padding-left:18px;font-size:13.5px;color:#C7D2E0;display:grid;gap:4px}
+.dt-count{font:700 26px/1.1 var(--f-display);color:#fff;margin-bottom:6px}
+.dt-al{width:100%;min-width:0;font-size:13px}
+.dt-al td{padding:6px 0;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.dt-al td:last-child{text-align:right;white-space:nowrap}
+.al{display:inline-block;padding:2px 9px;border-radius:999px;font:600 11px var(--f-body);letter-spacing:.04em}
+.al-l{background:#0C3B36;color:#7DF6E6}.al-c{background:#3B0E3F;color:#F7A6FA}.al-r{background:#2A1C47;color:#CDB6FF}
+.dt-style{padding:16px;border:1px solid #2A2156;border-radius:12px;background:linear-gradient(100deg,#0A1530,#150B2E)}
+.dt-style p{margin:0 0 10px;font-size:14px}
+.dt-prompt{margin-top:10px}
+.dt-plabel{font:600 12.5px var(--f-body);color:#F7A6FA}
+.dt-prompt .code{margin:6px 0 0}
+.dt-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:none;font-size:12px}
+.dt-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin:16px 0}
+.dt-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:16px 0}
+.dt-rules>div{padding:14px 16px;border:1px solid var(--line-soft);border-radius:12px;background:#07122A}
+.dt-rules b{display:block;font-size:14px;margin-bottom:4px}.dt-rules span{font-size:13px;color:#AEBBD0}
+@media(max-width:900px){.dt-grid,.dt-rules{grid-template-columns:1fr}.dt-pair{grid-template-columns:1fr}.dt{padding:16px}}
+.mm-closed{min-width:0}.mm-closed .mm__logo{white-space:nowrap}
+#s-menu td{vertical-align:middle}
+@media(max-width:520px){.mm-closed .b-wallet{display:none}.mm-closed{padding:8px 10px;gap:8px}.mm-closed .b-deposit{padding:0 14px}.mm-closed .mm__logo{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis}.mm-closed .b-icon{width:36px;flex:none}}
+.gen-art{margin-top:22px;padding:18px;border:1px solid #493150;border-radius:14px;background:#0E0818}
+.gen-art>h4{margin:0 0 6px}
+.gen-art>p{font-size:14px}
+.dt-pair>*{min-width:0}
+#ig-mode .dt-pair,#ig-deposit .dt-pair{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+#gp-mobile .dt-pair{grid-template-columns:minmax(0,360px) minmax(0,420px)}
+.dt-pair .tbl table{min-width:0}
+@media(max-width:900px){#ig-mode .dt-pair,#ig-deposit .dt-pair,#gp-mobile .dt-pair{grid-template-columns:1fr}}
+.figma-link{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 16px;border:1px solid var(--line-soft);border-radius:12px;background:#07122A;color:var(--text);text-decoration:none;max-width:400px;margin-left:auto;margin-right:auto}
+.figma-link:hover{border-color:#A259FF;box-shadow:0 0 12px rgba(162,89,255,.35)}
+.figma-link svg{width:20px;height:30px;flex:none}
+.figma-link span{display:grid}.figma-link b{font-size:14px}.figma-link small{font-size:12px;color:var(--cyan)}
+/* ============ LIVE SAMPLES — these use the production CSS from the guide ============ */
+.stage{background:var(--bg);border:1px solid var(--line-soft);border-radius:14px;padding:22px;margin:16px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn-deposit,.btn-play{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 22px;border:0;border-radius:8px;background:var(--cta);color:#00151C;font:700 15px var(--f-display);box-shadow:0 0 16px rgba(4,245,229,.40);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-play:hover,.btn-deposit:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(4,245,229,.65)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 22px;border:1.5px solid #C85DFF;border-radius:8px;background:#0B1230;color:#fff;font:600 15px var(--f-display);box-shadow:0 0 12px rgba(200,93,255,.35);cursor:pointer}
+.btn-view{display:inline-flex;align-items:center;gap:14px;min-height:40px;padding:0 30px;border:1.5px solid #F38CFF;border-radius:35px;background:var(--viewall);color:#fff;font:700 14px var(--f-display);box-shadow:0 0 14px rgba(218,45,255,.45);cursor:pointer}
+.btn-arrow{width:44px;height:44px;display:inline-grid;place-items:center;line-height:0;border:1.5px solid #10E8F1;border-radius:10px;background:linear-gradient(125deg,#07162C,#1B2350);color:#fff;font:600 20px var(--f-body);cursor:pointer}
+.btn-arrow.next{border-color:#BD48F5}
+.btn-promo{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 16px;border:0;border-radius:7px;background:var(--cta);color:#00151C;font:700 13px var(--f-display)}
+.btn-mint{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border:0;border-radius:14px;background:#2EF0C8;color:#00150F;font:700 16px var(--f-display);box-shadow:0 0 14px rgba(46,240,200,.45)}
+.btn-vip{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 22px;border:1.5px solid #FF5BD8;border-radius:999px;background:linear-gradient(100deg,#3A0C5C,#7A1F9E);color:#fff;font:700 14px var(--f-display);box-shadow:0 0 14px rgba(255,91,216,.45)}
+.btn-read{display:inline-flex;align-items:center;min-height:42px;padding:0 34px;border:1.5px solid #E03BA8;border-radius:8px;background:linear-gradient(180deg,#4A0E44,#2A0A2E);color:#fff;font:600 14px var(--f-body);box-shadow:0 0 12px rgba(224,59,168,.35)}
+.btn-search{width:64px;height:44px;display:inline-grid;place-items:center;border:0;border-radius:999px;background:linear-gradient(135deg,#B01CE8,#E21FD0);color:#fff;box-shadow:0 0 16px rgba(199,9,235,.6)}
+.badge-new{display:inline-block;padding:3px 11px;border-radius:999px;background:#D41BE0;color:#fff;font:800 12px var(--f-display);letter-spacing:.04em;box-shadow:0 0 10px rgba(212,27,224,.6)}
+.badge-hot{display:inline-block;padding:3px 10px;border-radius:6px;background:#F032F4;color:#fff;font:800 12px var(--f-display)}
+.badge-rtp{display:inline-block;padding:5px 14px;border:2px solid #00F8E7;border-radius:999px;background:#00191CC9;color:#00F8E7;font:800 15px var(--f-display);box-shadow:0 0 10px rgba(0,248,231,.5),inset 0 0 8px rgba(0,248,231,.2)}
+.badge-tag{display:inline-block;padding:2px 9px;border:1px solid #FFFFFF88;border-radius:999px;color:#fff;font:700 10px var(--f-body);letter-spacing:.06em}
+.ribbon{display:inline-block;padding:3px 12px;border-radius:0 8px 0 10px;background:#FF4F9B;color:#fff;font:800 10px var(--f-body);letter-spacing:.06em}
+.ribbon.cy{background:#2CD6C2;color:#00201D}
+
+.pill-title{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:6px 26px;border:2px solid transparent;border-radius:999px;background:linear-gradient(#051026,#051026) padding-box,var(--neon-edge) border-box;box-shadow:-4px 0 14px rgba(4,245,229,.45),4px 0 14px rgba(240,50,244,.5);font:600 clamp(18px,2.2vw,24px) var(--f-display);color:#fff;white-space:nowrap}
+.pill-title svg{width:26px;height:26px;color:var(--cyan);flex:none}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;width:100%}
+.sec-head .ctl{display:flex;gap:10px;align-items:center}
+
+.border-demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;width:100%}
+.bd{height:96px;border-radius:12px;background:#061326;display:grid;place-items:center;text-align:center;font-size:11.5px;color:#C7D2E0;padding:8px}
+.bd b{display:block;color:#fff;font-size:12.5px}
+
+.hero-type{font:900 clamp(44px,8vw,92px)/.92 var(--f-display);letter-spacing:-.01em}
+.hero-type .rep{background:linear-gradient(90deg,#2EF2D0 0%,#33D3F0 35%,#8C7BFF 65%,#E93BF2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyeb{font:800 clamp(14px,1.8vw,21px) var(--f-display);letter-spacing:.01em}
+.eyeb .c{color:#2EF2D0}.eyeb .m{color:#E93BF2}
+
+.type-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.type-row:last-child{border-bottom:0}
+.type-row small{color:var(--dim);font:500 11.5px var(--f-mono)}
+
+.mini-search{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 12px 10px 24px;border:2px solid transparent;border-radius:999px;background:linear-gradient(#070C26,#070C26) padding-box,linear-gradient(90deg,#B44DFF,#04F5E5 45%,#F032F4) border-box;box-shadow:0 0 18px rgba(180,77,255,.35)}
+.mini-search b{font:700 18px var(--f-display);white-space:nowrap}
+.mini-search span{flex:1;min-width:0;color:#B9C4D6;font-size:13px;border-left:1px solid #3A4870;padding-left:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.legal-bar{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:16px 22px;border-radius:10px;background:var(--hotpink);font:600 13px var(--f-body)}
+
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#D3DEEA}
+.checklist input{accent-color:var(--cyan);margin-top:4px}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0E2A3F;border:1px solid var(--cyan);color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+footer.doc{margin-top:80px;font-size:12px;color:var(--dim)}
+
+@media(max-width:1060px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:auto;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line-soft)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#030C1E}
+  .rail .brand,.rail h4{display:none}
+  .rail a{white-space:nowrap;flex:none}
+  .cover{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .grid2,.grid3,.checklist{grid-template-columns:1fr}
+  .chg{grid-template-columns:1fr;gap:6px}
+  .type-row{grid-template-columns:1fr;gap:4px}
+  .stage{padding:16px}
+  .pill-title{white-space:normal}
+  .mini-search b{display:none}
+}
+
+/* ---- Jackpot components ---- */
+.jp-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:640px;width:100%}
+.jp-tier{position:relative;display:grid;justify-items:center;gap:2px;padding:26px 12px 14px;border:2px solid var(--jp-c);border-radius:16px;
+  background:radial-gradient(120% 90% at 50% 0%,var(--jp-glow),transparent 70%),#0A0B26;box-shadow:0 0 16px var(--jp-glow),inset 0 0 18px var(--jp-glow)}
+.jp-tier__ic{position:absolute;top:-22px;width:44px;height:44px;display:grid;place-items:center;color:var(--jp-c);filter:drop-shadow(0 0 8px var(--jp-c))}
+.jp-tier__ic svg{width:40px;height:40px}
+.jp-tier__name{font:800 16px/1 Poppins,sans-serif;letter-spacing:.06em;color:var(--jp-c);text-transform:uppercase}
+.jp-tier__amt{text-align:center;font:800 20px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums;color:#FFD34D;text-shadow:0 0 10px rgba(255,190,40,.55)}
+.jp-tier--mini{--jp-c:#F04BF0;--jp-glow:rgba(240,75,240,.35)}
+.jp-tier--super{--jp-c:#2BB8FF;--jp-glow:rgba(43,184,255,.35)}
+.jp-tier--mega{--jp-c:#FFC531;--jp-glow:rgba(255,197,49,.38);padding-top:30px;transform:translateY(-6px)}
+.jp-tier--mega .jp-tier__amt{font-size:22px}
+.jp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;min-width:240px;padding:0 32px;border-radius:999px;font:700 18px/1 Poppins,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.jp-btn--green{border:0;color:#00180F;background:linear-gradient(180deg,#3DFFB0 0%,#10D98A 100%);box-shadow:0 0 16px rgba(16,217,138,.55),inset 0 -3px 0 rgba(0,0,0,.18)}
+.jp-btn--green:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(16,217,138,.8),inset 0 -3px 0 rgba(0,0,0,.18)}
+.jp-btn--neon{color:#00151C;border:2px solid #B9FFF7;background:linear-gradient(100deg,#00D9C9 0%,#18FFE0 55%,#7DFFF0 100%);
+  box-shadow:0 0 0 3px rgba(4,245,229,.25),0 0 26px rgba(4,245,229,.85),0 0 48px rgba(180,77,255,.45);animation:jpPulse 1.6s ease-in-out infinite}
+.jp-btn--neon:hover{transform:translateY(-2px)}
+@keyframes jpPulse{50%{box-shadow:0 0 0 6px rgba(4,245,229,.15),0 0 36px rgba(4,245,229,1),0 0 64px rgba(180,77,255,.6)}}
+.jp-tag{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border:1.5px solid var(--jp-c);border-radius:999px;font:700 13px Poppins,sans-serif;letter-spacing:.05em;color:#fff;background:rgba(255,255,255,.03)}
+.jp-tag svg{width:16px;height:16px;color:var(--jp-c)}
+.jp-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%;max-width:980px;padding:12px 16px;border:2px solid transparent;border-radius:18px;
+  background:linear-gradient(#0A0B26,#0A0B26) padding-box,linear-gradient(90deg,#04F5E5,#B44DFF,#F032F4) border-box;box-shadow:0 0 18px rgba(180,77,255,.35)}
+.jp-bar__t{font:800 20px/1.05 Poppins,sans-serif;text-transform:uppercase;margin-right:auto}.jp-bar__t span{display:block;color:#C27BFF}
+.jp-pill{display:inline-grid;justify-items:center;padding:6px 18px;border:2px solid var(--jp-c);border-radius:14px;box-shadow:0 0 12px var(--jp-glow)}
+.jp-pill b{font:800 14px Poppins,sans-serif;color:var(--jp-c);letter-spacing:.05em}.jp-pill span{font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums;color:#FFD34D}
+.jp-info{width:36px;height:36px;display:grid;place-items:center;border:1.5px solid #fff;border-radius:50%;color:#fff}.jp-info svg{width:18px}
+.jp-cd{display:flex;align-items:flex-start;gap:8px}.jp-cd div{display:grid;justify-items:center;gap:6px}
+.jp-cd b{width:64px;height:58px;display:grid;place-items:center;border:1.5px solid #8B5CFF;border-radius:10px;background:#0A0B26;font:700 28px Inter,sans-serif;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 12px rgba(139,92,255,.35)}
+.jp-cd small{font:600 11px Poppins,sans-serif;letter-spacing:.08em;color:#C7D2E0}.jp-cd i{font:700 26px Inter;font-style:normal;margin-top:10px;color:#C7D2E0}
+@media(max-width:700px){.jp-tiers{gap:8px}.jp-tier{padding:22px 4px 10px}.jp-tier__name{font-size:13px}.jp-tier__amt,.jp-tier--mega .jp-tier__amt{font-size:12px;white-space:nowrap;letter-spacing:-.01em}.jp-btn{min-width:0;width:100%}.jp-bar__t{width:100%}}
+@media(prefers-reduced-motion:reduce){.jp-btn--neon{animation:none}}
+.cover figure.ref img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
+.jp-left{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+@media(max-width:900px){.jp-left{grid-template-columns:1fr}}
+.jp-cd b{max-width:20vw}
+</style>
+</head>
+<body>
+
+<style id="igd-css">
+#ig-desktop .dt-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){#ig-desktop .dt-pair{grid-template-columns:1fr}}
+.rv-wrap{margin:16px 0;border:2px solid transparent;border-radius:18px;background:linear-gradient(#070F26,#070F26) padding-box,linear-gradient(110deg,#8B5CFF,#F032F4) border-box}
+.rv-wrap>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font:600 16px Poppins,sans-serif;color:#fff}
+.rv-wrap>summary::-webkit-details-marker{display:none}
+.rv-wrap>summary::after{content:"View Full Review →";flex:none;padding:8px 18px;border-radius:999px;background:linear-gradient(100deg,#00D9C9,#18FFE0);color:#00151C;font:600 14px Poppins,sans-serif;box-shadow:0 0 14px rgba(4,245,229,.45)}
+.rv-wrap[open]>summary::after{content:"Hide Full Review ⌃"}
+.rv{padding:4px 24px 24px;color:#C7D2E0;font:400 15px/1.65 Poppins,sans-serif;max-width:900px}
+.rv h2{margin:6px 0 12px;font:700 26px/1.25 Poppins,sans-serif;color:#fff}
+.rv h3{margin:26px 0 8px;font:700 19px/1.3 Poppins,sans-serif;color:#fff}
+.rv h4{margin:16px 0 6px;font:600 16px/1.35 Poppins,sans-serif;color:#18FFE0}
+.rv p{margin:0 0 12px}
+.rv-t{width:100%;min-width:0;border-collapse:collapse;margin:8px 0 16px;font-size:14px}
+.rv-t th,.rv-t td{padding:8px 12px;border:1px solid #2A3A58;text-align:left}
+.rv-t th{background:#0F1A36;color:#fff;font-weight:600}
+.rv-t tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.rv-q{margin:8px 0;border:1.5px solid #3A2A78;border-radius:12px;background:#0A1230}
+.rv-q summary{cursor:pointer;padding:12px 16px;font:600 15px Poppins,sans-serif;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.rv-q summary::-webkit-details-marker{display:none}
+.rv-q summary::after{content:"+";color:#18FFE0;font-size:20px;line-height:1}
+.rv-q[open] summary::after{content:"−"}
+.rv-q p{margin:0;padding:0 16px 14px}
+@media(max-width:700px){.rv{padding:4px 14px 18px;font-size:14px}.rv h2{font-size:21px}.rv-wrap>summary{flex-direction:column;align-items:flex-start}.rv-t{table-layout:fixed;font-size:12.5px}.rv-t th,.rv-t td{padding:6px 8px;overflow-wrap:anywhere}}
+</style>
+<style id="about-css">
+.ab-top{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.rte{border:1px solid var(--line-soft);border-radius:14px;background:#050C1C;overflow:hidden;margin:14px 0 18px}
+.rte-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line-soft);background:#0A1428;font-size:13px}
+.rte-crumb{color:var(--dim)}.rte-crumb b{color:#fff;font-weight:600}
+.rte-status{color:#8FA0B7;font-size:12px}.rte-acts{margin-left:auto;display:flex;gap:8px}
+.rte-ghost,.rte-pub{min-height:32px;padding:0 14px;border-radius:8px;font:600 13px Poppins,sans-serif;cursor:pointer}
+.rte-ghost{border:1px solid #33456A;background:transparent;color:#fff}.rte-pub{border:0;background:linear-gradient(100deg,#00D9C9,#18FFE0);color:#00151C}
+.rte-bar{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line-soft);background:#081122}
+.rte-t{display:inline-flex;align-items:center;gap:6px;min-width:32px;height:32px;padding:0 6px;justify-content:center;border:0;border-radius:6px;background:transparent;color:#C7D2E0;font:500 13px Poppins,sans-serif;cursor:pointer}
+.rte-t svg,.rte-sel svg{width:17px;height:17px}.rte-t:hover{background:#13213D;color:#fff}
+.rte-t.on{background:#10263A;color:#18FFE0;box-shadow:inset 0 0 0 1px #1E5C66}
+.rte-sel{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid #26385A;border-radius:6px;font-size:13px;color:#fff}
+.rte-div{width:1px;height:20px;background:#22324E;margin:0 6px}
+.rte-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;min-height:420px}
+.rte-page{min-width:0;padding:26px 30px 30px;background:var(--bg,#000816)}
+.rte-h{margin:0 0 10px;font:700 26px/1.25 Poppins,sans-serif;color:#fff}.rte-h span{background:linear-gradient(90deg,#18FFE0,#B26BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rte-page p{margin:0 0 16px;font:400 15px/1.6 Poppins,sans-serif;color:#A8B4C7}.rte-page p a{color:#18FFE0}
+.rte-c{text-align:center}
+.is-sel{outline:2px dashed #18FFE0;outline-offset:6px;border-radius:10px}
+.rte-img{position:relative;width:min(100%,420px);margin:6px auto 58px}
+.rte-img img{display:block;width:100%;border-radius:12px}
+.rte-linktag{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(3,10,24,.85);border:1px solid #18FFE0;color:#18FFE0;font:600 12px Poppins,sans-serif}
+.rte-linktag svg{width:14px;height:14px}
+.rte-pop{position:absolute;right:-14px;bottom:-30px;width:250px;padding:12px;border:1px solid #2C4066;border-radius:10px;background:#0B1730;box-shadow:0 12px 30px rgba(0,0,0,.6);font-size:12px}
+.rte-pop label,.rte-panel label{display:block;margin:8px 0 4px;color:#8FA0B7;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rte-pop label:first-child{margin-top:0}
+.rte-in{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #2C4066;border-radius:7px;background:#060F22;color:#fff;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rte-in svg{width:14px;height:14px;flex:none;color:#8FA0B7}
+.rte-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:#C7D2E0}
+.rte-sp{flex:1}.rte-mini{color:#8FA0B7}
+.rte-box{width:15px;height:15px;border:1.5px solid #4A5D80;border-radius:4px;flex:none}
+.rte-box.on{background:#18FFE0;border-color:#18FFE0;box-shadow:inset 0 0 0 3px #0B1730}
+.rte-btnblock{display:flex;justify-content:center;padding:6px 0;margin-top:40px}
+.rte-btnblock a{text-decoration:none}
+.rte-panel{min-width:0;padding:16px;border-left:1px solid var(--line-soft);background:#0A1428}
+.rte-panel h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:600 15px Poppins,sans-serif;color:#fff}.rte-panel h4 svg{width:18px;height:18px;color:#18FFE0}
+.rte-chips{display:grid;gap:6px}
+.rte-chip{display:flex;align-items:center;gap:10px;min-height:34px;padding:0 10px;border:1px solid #26385A;border-radius:8px;background:#060F22;color:#C7D2E0;font:500 13px Poppins,sans-serif;text-align:left;cursor:pointer}
+.rte-chip:hover{border-color:#3E5480}.rte-chip.on{border-color:#18FFE0;color:#fff;box-shadow:0 0 0 1px #18FFE0 inset}
+.rte-sw{flex:none;width:34px!important;min-width:0!important;min-height:0!important;height:16px;padding:0!important;border-radius:5px;box-shadow:none!important;font-size:0!important}
+.rte-sw.b-view,.rte-sw.b-vip{border-radius:999px}
+.rte-seg{display:flex;border:1px solid #26385A;border-radius:8px;overflow:hidden;font-size:12.5px}
+.rte-seg span{flex:1;text-align:center;padding:7px 0;color:#C7D2E0}.rte-seg .on{background:#10263A;color:#18FFE0}
+@media(max-width:900px){.ab-top{grid-template-columns:1fr}.rte-wrap{grid-template-columns:1fr}.rte-panel{border-left:0;border-top:1px solid var(--line-soft)}.rte-pop{position:static;width:auto;margin-top:12px}.rte-img{margin-bottom:22px}.rte-page{padding:20px 16px}.rte-btnblock{margin-top:16px}}
+</style>
+<style id="seo-all-css">
+.seo-req{margin:20px 0 28px;padding:22px 24px;border:2px solid transparent;border-radius:18px;background:linear-gradient(#071027,#071027) padding-box,linear-gradient(100deg,#04F5E5,#B44DFF,#F032F4) border-box;box-shadow:0 0 22px rgba(180,77,255,.25)}
+.seo-req__head{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.seo-req__head h3{margin:0}
+.seo-req__tag{align-self:flex-start;padding:4px 12px;border-radius:999px;background:#F032F4;color:#fff;font:700 11px Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.seo-req__grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start;margin:14px 0}
+.seo-stack{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.seo-stack__i{display:grid;gap:2px;padding:12px 14px;border-radius:10px;border:1.5px solid #2A3A58;background:#0A1428;font-size:13px;color:#C7D2E0;text-align:center}
+.seo-stack__i b{color:#fff;font:600 15px Poppins,sans-serif}
+.seo-stack__i span{font-size:12px;color:#A8B4C7}
+.seo-stack__i--dim{border-style:dashed;color:#7C8AA3;background:transparent}
+.seo-stack__i--faq{border-color:#8B5CFF;box-shadow:0 0 12px rgba(139,92,255,.35)}
+.seo-stack__i--seo{border-color:#04F5E5;box-shadow:0 0 12px rgba(4,245,229,.3)}
+@media(max-width:900px){.seo-req__grid{grid-template-columns:1fr}.seo-req{padding:16px}}
+</style>
+
+<div class="shell">
+<nav class="rail" aria-label="Jackpots sections">
+  <div class="brand">FULL MOON PLAY<span>JACKPOTS · STYLE GUIDE</span></div>
+  <a href="index.html">← Main style guide</a>
+  <h4>Start</h4>
+  <a href="#overview">Overview</a>
+  <a href="#jp-tiers">Jackpot tiers</a>
+  <a href="#jp-buttons">Buttons: green or neon</a>
+  <h4>Screens</h4>
+  <a href="#jp-page">Jackpots page (mobile)</a>
+  <a href="#jp-games">Jackpot Games (desktop)</a>
+  <a href="#jp-ingame">In-game jackpot bar</a>
+  <a href="#jp-modal">Winner pop-up</a>
+  <h4>Build</h4>
+  <a href="#jp-art">Wolf &amp; moon art</a>
+  <a href="#jp-data">Live data &amp; CMS</a>
+  <a href="#jp-notes">Design notes</a>
+  <a href="#jp-css">CSS</a>
+</nav>
+<main><div class="wrap">
+<header id="overview" class="cover">
+  <div>
+    <span class="eyebrow">Separate page · Jackpots</span>
+    <h1>Full Moon Play<br><span class="g">Jackpots</span></h1>
+    <p>This page documents the jackpot section of the site: the three progressive jackpots, the Jackpots page, the Jackpot Games leaderboard, the jackpot bar shown under a game, and the winner pop-up. It uses the same colours, type and buttons as the <a href="index.html">main style guide</a>.</p>
+    <div class="meta"><span>3 progressive tiers</span><span>Live amounts</span><span>Desktop &amp; mobile</span><span>Amounts in SC</span></div>
+    <div class="note"><strong>Where jackpots appear.</strong> (1) The <b>Jackpots page</b> with the big Mega amount, tiers and recent winners. (2) <b>Jackpot Games</b>, the leaderboard page. (3) A <b>jackpot bar</b> under every game that takes part. (4) The <b>winner pop-up</b> when a jackpot drops.</div>
+  </div>
+  <figure class="ref"><img src="img/jp-modal.webp" alt="Jackpot Winner pop-up: howling wolf in front of a full moon, gold crown, Jackpot Winner title, Congratulations, player name pill, You just won the Mega Jackpot, SC 124,560.32 and a green Great button" loading="lazy"><figcaption><b>Winner pop-up</b>The signature jackpot moment.</figcaption></figure>
+</header>
+
+<section id="jp-tiers">
+  <span class="eyebrow">Foundations</span>
+  <h2>Jackpot tiers</h2>
+  <p>There are three progressive jackpots. Each has its own colour and icon, used everywhere it appears: cards, pills, tags and the winner pop-up. <strong>The biggest jackpot always sits in the centre</strong>, raised slightly and in gold.</p>
+  <div class="stage"><div class="jp-tiers"><div class="jp-tier jp-tier--mini"><span class="jp-tier__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span><span class="jp-tier__name">Mini</span><span class="jp-tier__amt">SC 4,560.32</span></div><div class="jp-tier jp-tier--mega"><span class="jp-tier__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span><span class="jp-tier__name">Mega</span><span class="jp-tier__amt">SC 124,560.32</span></div><div class="jp-tier jp-tier--super"><span class="jp-tier__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z" /><path d="M11 3 8 9l4 13 4-13-3-6" /><path d="M2 9h20" /></svg></span><span class="jp-tier__name">Super</span><span class="jp-tier__amt">SC 24,560.32</span></div></div></div>
+  <div class="tbl"><table><tr><th>Tier</th><th>Colour</th><th>Icon</th><th>Use</th></tr><tr><td class=k>Mini</td><td>Magenta <code>#F04BF0</code></td><td>Small crown (pink)</td><td>Smallest, drops most often</td></tr><tr><td class=k>Super</td><td>Blue <code>#2BB8FF</code></td><td>Diamond</td><td>Middle tier</td></tr><tr><td class=k>Mega</td><td>Gold <code>#FFC531</code></td><td>Large gold crown</td><td>Biggest jackpot, always centred and raised 6px</td></tr></table></div>
+  <div class="tbl"><table><tr><th>Part</th><th>Spec</th></tr><tr><td class=k>Card</td><td>2px border in the tier colour, 16px radius, dark fill <code>#0A0B26</code> with a soft glow of the tier colour from the top. Icon overlaps the top edge.</td></tr><tr><td class=k>Name</td><td>Poppins 800, 16px, uppercase, letter-spacing .06em, tier colour.</td></tr><tr><td class=k>Amount</td><td>Inter 800 with tabular figures so the number does not jump as it ticks up; gold <code>#FFD34D</code> with a warm glow. Always "SC" + 2 decimals.</td></tr><tr><td class=k>Order</td><td>Mini · <b>Mega</b> · Super on cards (biggest in the centre). In lists (Recent Winners, tiers panel) biggest first: Mega, Super, Mini.</td></tr></table></div>
+</section>
+
+<section id="jp-buttons">
+  <span class="eyebrow">Buttons</span>
+  <h2>Buttons: green or neon</h2>
+  <p>Jackpot screens use two button styles. <strong>Which one depends on how important the win or moment is.</strong> Use the neon button sparingly so it keeps its impact.</p>
+  <div class="stage" style="gap:28px;flex-wrap:wrap"><button class="jp-btn jp-btn--green" type="button">Great!</button><button class="jp-btn jp-btn--neon" type="button">Collect Mega Win <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+  <div class="tbl"><table><tr><th>Style</th><th>When to use</th><th>Examples</th></tr><tr><td class=k><b>Green</b></td><td>Standard wins and everyday actions. Solid mint-green, soft glow, no animation.</td><td>"Great!" after a Mini or Super win · Deposit on the Jackpots page · Play on a jackpot game</td></tr><tr><td class=k><b>Neon</b></td><td>The most important wins only. Cyan with a bright white edge, a strong cyan + violet glow and a slow pulse.</td><td>"Collect" after a Mega win · the player's own leaderboard prize · a jackpot that is about to drop</td></tr></table></div>
+  <div class="note"><strong>Rule of thumb.</strong> One neon button per screen at most. If the player won the <b>Mega</b> jackpot (or a leaderboard top-3 prize), the pop-up button is neon; for every other win it is green. Both buttons are 52px high, full pill, Poppins 700 18px; on phones they are full width. The pulse stops for players who prefer reduced motion.</div>
+</section>
+
+<section id="jp-page">
+  <span class="eyebrow">Screen 1</span>
+  <h2>Jackpots page (mobile)</h2>
+  <p>The page at <code>/jackpots</code>. It leads with the Mega jackpot, then explains the three jackpots and shows the latest winners.</p>
+  <div class="dt-pair ab-top">
+    <figure class="ref" style="margin:0;"><img src="img/jp-mobile.webp" alt="Mobile Jackpots page: header with balance and Deposit, news ticker, breadcrumb, Jackpots hero with wolf and moon, Mega Jackpot SC 124,560.32, green Deposit button, Jackpots and Winners tabs, The Full Moon Jackpots with Mini, Mega and Super cards, Recent Winners list" loading="lazy"><figcaption><b>Design · phone</b>Mobile Jackpots page: header with balance and Deposit, news ticker, breadcrumb, Jackpots hero with wolf and moon, Mega Jackpot SC 124,560.32, green Deposit button, Jackpots and Winners tabs, The Full Moon Jackpots with Mini, Mega and Super cards, Recent Winners list</figcaption></figure>
+    <div style="min-width:0">
+      <div class="dt-box" style="margin-bottom:12px"><h4>Page order</h4><ol><li>Header, news ticker (site shell)</li><li>Breadcrumb with back chevron</li><li>Hero: wolf + moon, crown, "JACKPOTS" logo, "Play · Win · Bigger" ribbon, Mega amount, <b>Deposit</b></li><li>Tabs: <b>Jackpots</b> · Winners</li><li>"The Full Moon Jackpots": intro + 3 tier cards</li><li>Recent Winners (3 rows) + View All Winners</li><li>FAQs + SEO content, footer</li></ol></div>
+      <div class="dt-box"><h4>Alignment</h4><table class="dt-al"><tr><td>Hero logo, amount, button</td><td><span class="al al-c">Centred</span></td></tr><tr><td>Intro title + text</td><td><span class="al al-l">Left</span></td></tr><tr><td>Tier cards</td><td><span class="al al-c">Centred</span></td></tr><tr><td>Winner rows: tier, name, amount</td><td><span class="al al-l">Left</span></td></tr><tr><td>Date + time</td><td><span class="al al-r">Right</span></td></tr></table></div>
+    </div>
+  </div>
+  <figure class="ref" style="margin:0;"><img src="img/jp-m-hero.webp" alt="Hero: wolf howling at the moon on a mountain, gold crown, JACKPOTS logo, Play Win Bigger ribbon, Mega Jackpot amount in a neon pill, green Deposit button" loading="lazy"><figcaption><b>Hero</b>Hero: wolf howling at the moon on a mountain, gold crown, JACKPOTS logo, Play Win Bigger ribbon, Mega Jackpot amount in a neon pill, green Deposit button</figcaption></figure>
+  <div class="dt-pair">
+    <figure class="ref" style="margin:0;"><img src="img/jp-m-tiers.webp" alt="Jackpots and Winners tabs, The Full Moon Jackpots intro and three tier cards: Mini, Mega in the centre, Super" loading="lazy"><figcaption><b>Tabs + tiers</b>Jackpots and Winners tabs, The Full Moon Jackpots intro and three tier cards: Mini, Mega in the centre, Super</figcaption></figure>
+    <figure class="ref" style="margin:0;"><img src="img/jp-m-winners.webp" alt="Recent Winners: tier tag, player name, amount and date for Mega, Super and Mini wins, View All Winners link" loading="lazy"><figcaption><b>Recent Winners</b>Recent Winners: tier tag, player name, amount and date for Mega, Super and Mini wins, View All Winners link</figcaption></figure>
+  </div>
+  <div class="tbl"><table><tr><th>Part</th><th>Spec</th></tr><tr><td class=k>Hero</td><td>Full width, ≈ 1 : 0.75 on phones, 2px neon-edge border, 24px radius. Art: wolf + full moon + mountains (see Art). Logo and ribbon are part of the art; the Mega amount is live HTML.</td></tr><tr><td class=k>Mega amount</td><td>Neon pill: 2px magenta→violet border, dark fill, amount Inter 800 ≈ 44px gold with glow. Ticks up live.</td></tr><tr><td class=k>Deposit</td><td>Green button (standard action), centred, overlapping the bottom edge of the hero by half its height.</td></tr><tr><td class=k>Tabs</td><td>Segmented control, 2 tabs. Active: cyan border + glow, crown icon. Winners shows the full winners list.</td></tr><tr><td class=k>Recent Winners</td><td>Rows: tier tag (pill in the tier colour + icon), user icon + name, amount (gold, Inter 700), date · time (muted, right). 3 rows here; View All Winners opens the Winners tab.</td></tr></table></div>
+</section>
+
+<section id="jp-games">
+  <span class="eyebrow">Screen 2</span>
+  <h2>Jackpot Games (desktop)</h2>
+  <p>The leaderboard page for jackpot games: players earn points by playing, and the top players share the pool at the end of each round.</p>
+  <figure class="ref" style="margin:0;"><img src="img/jp-desktop.webp" alt="Desktop Jackpot Games page: open main menu with Jackpots highlighted, Jackpot Games banner, Next Jackpot Draw countdown, Current Jackpot Pool, Jackpot Tiers, Jackpot Leaderboard with top 5 and Your Rank panel, Recent Wins cards, Back to Jackpot Games button" loading="lazy"><figcaption><b>Design · desktop</b>Desktop Jackpot Games page: open main menu with Jackpots highlighted, Jackpot Games banner, Next Jackpot Draw countdown, Current Jackpot Pool, Jackpot Tiers, Jackpot Leaderboard with top 5 and Your Rank panel, Recent Wins cards, Back to Jackpot Games button</figcaption></figure>
+  <div class="dt-grid">
+    <div class="dt-box"><h4>Page order</h4><ol><li>Banner: "JACKPOT GAMES" logo, subtitle, coins, moon and treasure chest</li><li>Left column: Next Jackpot Draw, Current Jackpot Pool, Jackpot Tiers</li><li>Right: Jackpot Leaderboard + Your Rank</li><li>Recent Wins (4 cards) + View All Wins</li><li>Back to Jackpot Games</li></ol></div>
+    <div class="dt-box"><h4>Alignment</h4><table class="dt-al"><tr><td>Banner logo + subtitle</td><td><span class="al al-c">Centred</span></td></tr><tr><td>Countdown, pool</td><td><span class="al al-c">Centred</span></td></tr><tr><td>Leaderboard names</td><td><span class="al al-l">Left</span></td></tr><tr><td>Points, prizes</td><td><span class="al al-r">Right</span></td></tr><tr><td>Your Rank panel</td><td><span class="al al-c">Centred</span></td></tr></table></div>
+    <div class="dt-box"><h4>Buttons</h4><div class="dt-count">3</div><ul><li>View All Wins → (View All pill)</li><li>Back to Jackpot Games (cyan outline, back arrow)</li><li>Round info (ⓘ pill) opens the round rules</li></ul></div>
+  </div>
+  <figure class="ref" style="margin:0;"><img src="img/jp-d-banner.webp" alt="Jackpot Games banner: gold crown and laurels, Jackpot Games logo, subtitle Play, climb the leaderboard and win massive jackpots, gold coins, full moon, gems and treasure chest" loading="lazy"><figcaption><b>Banner</b>Jackpot Games banner: gold crown and laurels, Jackpot Games logo, subtitle Play, climb the leaderboard and win massive jackpots, gold coins, full moon, gems and treasure chest</figcaption></figure>
+  <div class="dt-pair jp-left">
+    <figure class="ref" style="margin:0;"><img src="img/jp-d-left.webp" alt="Left column: Next Jackpot Draw countdown 12:34:21, Current Jackpot Pool with laurels, Jackpot Tiers list with Mega Drop, Super Drop and Mini Drop" loading="lazy"><figcaption><b>Left column</b>Left column: Next Jackpot Draw countdown 12:34:21, Current Jackpot Pool with laurels, Jackpot Tiers list with Mega Drop, Super Drop and Mini Drop</figcaption></figure>
+    <div style="min-width:0">
+      <figure class="ref" style="margin:0;"><img src="img/jp-d-board.webp" alt="Jackpot Leaderboard: rank, avatar, player, points and estimated prize for the top 5, with the leader row in gold; Your Rank panel with rank 17, 48,320 points and a progress bar" loading="lazy"><figcaption><b>Leaderboard</b>Jackpot Leaderboard: rank, avatar, player, points and estimated prize for the top 5, with the leader row in gold; Your Rank panel with rank 17, 48,320 points and a progress bar</figcaption></figure>
+      <div style="height:12px"></div>
+      <figure class="ref" style="margin:0;"><img src="img/jp-d-wins.webp" alt="Recent Wins: four cards for Mega, Super and Mini drops with amount, avatar, player name and time ago" loading="lazy"><figcaption><b>Recent Wins</b>Recent Wins: four cards for Mega, Super and Mini drops with amount, avatar, player name and time ago</figcaption></figure>
+    </div>
+  </div>
+  <div class="stage" style="flex-direction:column;gap:10px"><div class="jp-cd"><div><b>12</b><small>HOURS</small></div><i>:</i><div><b>34</b><small>MINUTES</small></div><i>:</i><div><b>21</b><small>SECONDS</small></div></div><p style="margin:0;font-size:12px;color:var(--dim)">Countdown: Inter 700 28px, tabular figures, 64 × 58 boxes with a violet border. Live HTML.</p></div>
+  <div class="tbl"><table><tr><th>Part</th><th>Spec</th></tr><tr><td class=k>Leaderboard</td><td>Columns: # · Player (avatar 40px + username) · Points (with ⓘ tooltip explaining how points are earned) · Prize (Est.). Rank 1 row: gold gradient fill + gold border; ranks 1–3 use medal badges. Shows the top 10 with "Show more".</td></tr><tr><td class=k>Your Rank</td><td>Only for logged-in players. Trophy, rank number in gold, points, progress bar to the next goal ("Reach 100,000 points to enter the Top 10!").</td></tr><tr><td class=k>Current round</td><td>Pill top right: ⓘ + "Current Round: Nov 1 – Nov 7". Opens the round rules.</td></tr><tr><td class=k>Recent Wins</td><td>4 cards in the tier colour: tier icon, tier name, amount, avatar, name, time ago. Newest first, updates live.</td></tr></table></div>
+</section>
+
+<section id="jp-ingame">
+  <span class="eyebrow">Screen 3</span>
+  <h2>In-game jackpot bar</h2>
+  <p>Under every game that takes part in the jackpots, a <strong>jackpot bar</strong> shows the three live amounts. The ⓘ button opens the jackpot panel with three tabs: Jackpots, Last Winners and Rules. When a jackpot drops, the panel shows the winner.</p>
+  <figure class="ref" style="margin:0;"><img src="img/jp-ingame.webp" alt="Desktop game page for Golden Buffalo with the Full Moon Jackpots bar under the game showing Mini, Grand and Major amounts, and below it the open jackpot panel with a Jackpot Winner announcement and Jackpots, Last Winners and Rules tabs" loading="lazy"><figcaption><b>Design · game page</b>Desktop game page for Golden Buffalo with the Full Moon Jackpots bar under the game showing Mini, Grand and Major amounts, and below it the open jackpot panel with a Jackpot Winner announcement and Jackpots, Last Winners and Rules tabs</figcaption></figure>
+  <div class="stage"><div class="jp-bar"><div class="jp-bar__t">Full Moon<span>Jackpots</span></div><span class="jp-pill jp-tier--mini"><b>MINI</b><span>SC 8.25</span></span><span class="jp-pill jp-tier--mega"><b>MEGA</b><span>SC 4,342.90</span></span><span class="jp-pill jp-tier--super"><b>SUPER</b><span>SC 872.50</span></span><span class="jp-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg></span></div></div>
+  <figure class="ref" style="margin:0;"><img src="img/jp-g-panel.webp" alt="Jackpot panel: wolf and moon art, Jackpot Winner title with laurels, Congratulations to Marvin McKinney who just won the Grand Jackpot SC 4,342.90, tabs Jackpots, Last Winners, Rules, and the three tier cards" loading="lazy"><figcaption><b>Jackpot panel</b>Jackpot panel: wolf and moon art, Jackpot Winner title with laurels, Congratulations to Marvin McKinney who just won the Grand Jackpot SC 4,342.90, tabs Jackpots, Last Winners, Rules, and the three tier cards</figcaption></figure>
+  <div class="tbl"><table><tr><th>Part</th><th>Spec</th></tr><tr><td class=k>Bar</td><td>Full game width, 2px neon-edge border, 18px radius. Left: small wolf + moon art and "FULL MOON JACKPOTS" (white + violet). Then 3 pills (biggest in the centre) and ⓘ.</td></tr><tr><td class=k>Pills</td><td>2px border in the tier colour, tier name + amount (Inter 800, gold). Amounts tick up live.</td></tr><tr><td class=k>Panel</td><td>Opens under the bar (pushes content down), closes with ×. Tabs: <b>Jackpots</b> (intro + tier cards), <b>Last Winners</b> (list), <b>Rules</b> (CMS text).</td></tr><tr><td class=k>Winner state</td><td>When anyone wins, the top of the panel shows the winner for 30 seconds: "Jackpot Winner!", name pill, tier, amount. If <b>this player</b> won, show the winner pop-up instead.</td></tr><tr><td class=k>Mobile</td><td>The bar becomes 2 rows: title + ⓘ, then the 3 pills. The panel opens as a bottom sheet.</td></tr></table></div>
+</section>
+
+<section id="jp-modal">
+  <span class="eyebrow">Screen 4</span>
+  <h2>Winner pop-up</h2>
+  <p>Shown to the player who won a jackpot, over the game, as soon as the win is confirmed.</p>
+  <div class="dt-pair ab-top">
+    <figure class="ref" style="margin:0;"><img src="img/jp-modal.webp" alt="Jackpot Winner pop-up with wolf and moon breaking out of the top edge, crown, title, player name pill, tier, amount and green Great button" loading="lazy"><figcaption><b>Design</b>Jackpot Winner pop-up with wolf and moon breaking out of the top edge, crown, title, player name pill, tier, amount and green Great button</figcaption></figure>
+    <div style="min-width:0">
+      <div class="tbl"><table><tr><th>Part</th><th>Spec</th></tr><tr><td class=k>Frame</td><td>≈ 640px wide, 2px neon-edge border (cyan → violet → magenta), 28px radius. The wolf and moon break out above the top edge.</td></tr><tr><td class=k>Title</td><td>"JACKPOT WINNER!": gold 3D lettering (part of the art or Poppins 900 italic with a gold gradient), crown above.</td></tr><tr><td class=k>Text</td><td>"Congratulations!" Poppins 600 22px · name pill (2px magenta border, user icon) · "You just won the" · tier name in gold caps · amount pill (Inter 800 ≈ 56px gold).</td></tr><tr><td class=k>Button</td><td><b>Green "Great!"</b> for Mini and Super. <b>Neon "Collect"</b> for Mega (see Buttons). Overlaps the bottom edge.</td></tr><tr><td class=k>Close</td><td>× top right, Esc, or the button. Coins burst and the amount counts up from 0 over 1.5s (skipped with reduced motion).</td></tr></table></div>
+    </div>
+  </div>
+  <div class="stage" style="gap:28px;flex-wrap:wrap"><button class="jp-btn jp-btn--green" type="button">Great!</button><span style="color:var(--dim);font-size:13px">Mini / Super win</span><button class="jp-btn jp-btn--neon" type="button">Collect <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button><span style="color:var(--dim);font-size:13px">Mega win</span></div>
+</section>
+
+<section id="jp-art">
+  <span class="eyebrow">Build</span>
+  <h2>Wolf &amp; moon art</h2>
+  <p>The howling wolf in front of a full moon is the symbol of the jackpots. It is used in the hero, the jackpot bar, the panel and the winner pop-up. Supplied as a transparent cut-out so it can sit on any background.</p>
+  <div class="stage" style="background:repeating-conic-gradient(#0A1430 0% 25%,#0E1A3A 0% 50%) 50%/24px 24px"><img src="img/jp-wolf.webp" alt="Howling wolf in neon blue and violet in front of a glowing full moon, on a rock above clouds, transparent background" style="max-width:520px;width:100%"></div>
+  <div class="dt-prompt"><div class="dt-plabel">Wolf &amp; moon (transparent)</div><div class="code"><button class="copy" data-target="pr-wolf">Copy prompt</button><pre id="pr-wolf">A majestic wolf sitting on a rocky peak, head raised, howling at a huge glowing full moon behind it. Deep blue and violet fur with neon magenta and cyan rim light, the moon pale blue with a bright cyan halo, soft blue clouds around the rock. Glossy high-detail 3D illustration, cinematic neon glow, isolated on a transparent background, no text.</pre></div></div>
+  <div class="tbl"><table><tr><th>Use</th><th>Size</th><th>Notes</th></tr><tr><td class=k>Hero (Jackpots page)</td><td>Full width, wolf ≈ 40% of the hero height</td><td>Mountains and clouds behind, crown and logo in front</td></tr><tr><td class=k>Jackpot bar</td><td>≈ 96 × 72</td><td>Cropped to the head and moon</td></tr><tr><td class=k>Winner pop-up</td><td>≈ 420px wide</td><td>Breaks out above the frame</td></tr></table></div>
+</section>
+
+<section id="jp-data">
+  <span class="eyebrow">Build</span>
+  <h2>Live data &amp; CMS</h2>
+  <div class="tbl"><table><tr><th>Data</th><th>Source</th><th>Rules</th></tr><tr><td class=k>Jackpot amounts</td><td>Jackpot provider feed</td><td>Update every 3–5 seconds with a smooth count-up, never jumping down except when a jackpot resets after a win. Always "SC" + 2 decimals, Inter tabular figures.</td></tr><tr><td class=k>Recent winners</td><td>Jackpot feed</td><td>Newest first. Show first name + last initial ("Marvin M.") or username, never a full name. Time as "2 min ago" for the last hour, then date · time.</td></tr><tr><td class=k>Leaderboard</td><td>Promotions system</td><td>Round dates, points rules, prize split and Your Rank. Refresh every 60 seconds.</td></tr><tr><td class=k>Countdown</td><td>Promotions system</td><td>Counts down to the next draw in the player's time zone.</td></tr><tr><td class=k>Text &amp; art</td><td>CMS</td><td>Hero art (desktop / mobile), intro text, Rules tab, FAQs + SEO content, button labels.</td></tr><tr><td class=k>Taking part</td><td>Game library</td><td>A "Jackpot" tag on each game that takes part; only those games show the jackpot bar.</td></tr></table></div>
+</section>
+
+<section id="jp-notes">
+  <span class="eyebrow">Build</span>
+  <h2>Design notes</h2>
+  <div class="note warn"><strong>Tier names differ between screens.</strong> The Jackpots page and pop-up use <b>Mini · Super · Mega</b>, the game page uses <b>Mini · Major · Grand</b>, and Jackpot Games uses <b>Mini Drop · Super Drop · Mega Drop</b>. Pick one set and use it everywhere. Recommended: <b>Mini · Super · Mega</b>.</div>
+  <div class="note warn"><strong>Currency.</strong> Jackpot Games shows amounts in <b>$</b>; every other screen uses <b>SC</b>. Use SC everywhere.</div>
+  <div class="note warn"><strong>Privacy.</strong> The designs show full names ("Marvin McKinney"). Show first name + last initial or the player's username.</div>
+  <div class="note warn"><strong>Tier icons.</strong> Jackpot Games uses a pink gem for Mega, a chip for Super and dice for Mini. Use the tier icons from <a href="#jp-tiers">Jackpot tiers</a> (gold crown, blue diamond, pink crown) on every screen.</div>
+  <div class="note"><strong>Every page ends with FAQs + SEO content</strong> before the footer, as set out in the main guide.</div>
+</section>
+
+<section id="jp-css">
+  <span class="eyebrow">Build</span>
+  <h2>CSS</h2>
+  <p>Tier cards and the two jackpot buttons. Uses the same fonts as the main guide.</p>
+  <div class="code"><button class="copy" data-target="code-jp">Copy CSS</button><pre id="code-jp">.jp-tier{position:relative;display:grid;justify-items:center;gap:2px;
+  padding:26px 12px 14px;border:2px solid var(--jp-c);border-radius:16px;
+  background:radial-gradient(120% 90% at 50% 0%,var(--jp-glow),transparent 70%),#0A0B26;
+  box-shadow:0 0 16px var(--jp-glow),inset 0 0 18px var(--jp-glow)}
+.jp-tier__name{font:800 16px/1 Poppins,sans-serif;letter-spacing:.06em;
+  color:var(--jp-c);text-transform:uppercase}
+.jp-tier__amt{font:800 20px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums;
+  color:#FFD34D;text-shadow:0 0 10px rgba(255,190,40,.55)}
+.jp-tier--mini {--jp-c:#F04BF0;--jp-glow:rgba(240,75,240,.35)}
+.jp-tier--super{--jp-c:#2BB8FF;--jp-glow:rgba(43,184,255,.35)}
+.jp-tier--mega {--jp-c:#FFC531;--jp-glow:rgba(255,197,49,.38)}
+
+/* Buttons: green = standard, neon = big win */
+.jp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;min-width:240px;padding:0 32px;border-radius:999px;
+  font:700 18px/1 Poppins,sans-serif;cursor:pointer}
+.jp-btn--green{border:0;color:#00180F;
+  background:linear-gradient(180deg,#3DFFB0 0%,#10D98A 100%);
+  box-shadow:0 0 16px rgba(16,217,138,.55),inset 0 -3px 0 rgba(0,0,0,.18)}
+.jp-btn--neon{color:#00151C;border:2px solid #B9FFF7;
+  background:linear-gradient(100deg,#00D9C9 0%,#18FFE0 55%,#7DFFF0 100%);
+  box-shadow:0 0 0 3px rgba(4,245,229,.25),0 0 26px rgba(4,245,229,.85),
+             0 0 48px rgba(180,77,255,.45);
+  animation:jpPulse 1.6s ease-in-out infinite}
+@keyframes jpPulse{50%{box-shadow:0 0 0 6px rgba(4,245,229,.15),
+  0 0 36px rgba(4,245,229,1),0 0 64px rgba(180,77,255,.6)}}
+@media (prefers-reduced-motion:reduce){.jp-btn--neon{animation:none}}</pre></div>
+</section>
+</div></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt;
+  function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1400)}
+  function copy(text,label){
+    try{
+      navigator.clipboard.writeText(text).then(function(){show('Copied '+label)},function(){fallback(text,label)});
+    }catch(e){fallback(text,label)}
+  }
+  function fallback(text,label){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);show(ok?'Copied '+label:'Select the text to copy it')
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy,b.dataset.copy)})});
+  document.querySelectorAll('[data-target]').forEach(function(b){b.addEventListener('click',function(){copy(document.getElementById(b.dataset.target).textContent,'code')})});
+  /* highlight current section in the rail */
+  var links=[].slice.call(document.querySelectorAll('.rail a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.classList.remove('on')});map[e.target.id].classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('main [id]').forEach(function(s){if(map[s.id])io.observe(s)});
+  }
+})();
+</script>
+
+</body>
+</html>
